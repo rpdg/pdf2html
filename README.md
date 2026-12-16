@@ -6,22 +6,22 @@ The builds are free to use. No source code is included.
 
 ## Downloads
 
-Get the archives from the [Releases](https://github.com/rpdg/pdf2html/releases) page.
+Stable releases are published on the [Releases](https://github.com/rpdg/pdf2html/releases) page. Prerelease builds are not published here.
 
 | Platform | Archive |
 | --- | --- |
 | Linux x86_64 | `pdf2html-x86_64-unknown-linux-gnu.tar.gz` |
 | Windows x86_64 | `pdf2html-x86_64-pc-windows-msvc.zip` |
+| macOS Apple Silicon | `pdf2html-aarch64-apple-darwin.tar.gz` |
 
 Each archive contains:
 
-- `pdf2html-cli` (Windows: `pdf2html-cli.exe`), the command-line converter, with subprocess mode enabled
+- `pdf2html-cli` (Windows: `pdf2html-cli.exe`), the command-line converter
 - `pdf2html-worker` (Windows: `pdf2html-worker.exe`), used when conversion runs in a separate process
-- The matching PDFium shared library, chromium/8179: `libpdfium.so` on Linux, `pdfium.dll` on Windows
+- The PDFium library required at runtime: `libpdfium.so` on Linux, `pdfium.dll` on Windows, and `libpdfium.dylib` on macOS Apple Silicon
 - `pdfium-licenses/`, the PDFium license files
-- A launcher that points PDFium at the extracted directory: `pdf2html` on Linux, `pdf2html.cmd` on Windows
-
-The `README.md` inside the archives is the developer README from the build and is written in Chinese. Use this page for download and usage instructions.
+- A launcher that points PDFium at the extracted directory: `pdf2html` on Linux and macOS, `pdf2html.cmd` on Windows
+- `README.md`, an English guide for end users
 
 ## Linux
 
@@ -31,11 +31,15 @@ tar -xzf pdf2html-x86_64-unknown-linux-gnu.tar.gz
 ./pdf2html-x86_64-unknown-linux-gnu/pdf2html -o out.html input.pdf
 ```
 
-To run conversion in the worker process:
+## macOS (Apple Silicon)
 
 ```console
-./pdf2html-x86_64-unknown-linux-gnu/pdf2html --worker-bin ./pdf2html-x86_64-unknown-linux-gnu/pdf2html-worker input.pdf
+tar -xzf pdf2html-aarch64-apple-darwin.tar.gz
+./pdf2html-aarch64-apple-darwin/pdf2html input.pdf
+./pdf2html-aarch64-apple-darwin/pdf2html -o out.html input.pdf
 ```
+
+macOS may block the first launch of a program downloaded from the internet because this build is not signed or notarized. If that happens, allow the program in System Settings, under Privacy & Security, and open it again.
 
 ## Windows
 
@@ -46,7 +50,7 @@ pdf2html-x86_64-pc-windows-msvc\pdf2html.cmd -o out.html input.pdf
 
 ## PDFium library
 
-The launchers set `PDFIUM_LIB_DIR` to the directory that contains the extracted files. If you run `pdf2html-cli` directly, set `PDFIUM_LIB_DIR` to that directory yourself. On Linux, placing `libpdfium.so` next to the executable is not enough.
+The launchers set `PDFIUM_LIB_DIR` to the directory that contains the extracted files. If you run `pdf2html-cli` directly, set `PDFIUM_LIB_DIR` to that directory yourself. On Linux and macOS, placing the PDFium library next to the executable is not enough.
 
 ## Command-line notes
 
